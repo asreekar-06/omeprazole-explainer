@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omeprazole: the acid tap</title>
+<style>
+:root{--bg:#d4efe3;--ink:#0a3b36;--card:#f1fff8;--acid:#ff5a45;--drug:#2f3cff;--mute:#4f7a71}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1 Palatino,Georgia,serif;margin:8px 0 4px}
+.sub{margin:0 0 16px;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:12px;padding:7px 14px}
+button:hover{background:var(--card)}button:focus-visible{outline:3px solid var(--drug);outline-offset:2px}
+button[aria-selected=true],button.on{background:var(--ink);color:var(--card)}
+.p{display:none;background:var(--card);border-radius:22px;padding:24px;min-height:min(62vh,520px)}
+.p.show{display:block}
+.g{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+@media(max-width:720px){.g{grid-template-columns:1fr}}
+h2{font:700 1.7rem/1.15 Palatino,Georgia,serif;margin:0 0 8px}
+svg{width:100%;height:auto}svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+.b{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round}
+.hl{stroke:var(--drug);stroke-width:6;opacity:0;transition:opacity .25s}
+.cap{min-height:3.2em;font-weight:600}
+.big{font:700 1.15rem Palatino,Georgia,serif;color:var(--acid)}
+.card{border:2px solid var(--ink);border-radius:14px;padding:10px 14px;margin:8px 0}
+/* pump scene */
+.drop{fill:var(--acid);animation:rise 2s linear infinite;opacity:0}
+.drop:nth-child(2){animation-delay:.6s}.drop:nth-child(3){animation-delay:1.2s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.A,.B{display:none}.s0 .A,.s1 .A,.s3 .B{display:inline}
+.s3 .B .drop{animation-duration:3.2s}
+.drug{transform:translateY(160px);opacity:0;transition:all .8s}
+.s1 .drug{opacity:1}.s2 .drug{opacity:1;transform:none}.s3 .drug{opacity:.35;transform:none}
+.newp{opacity:0;transition:opacity .8s}.s3 .newp{opacity:1}
+.s2 .pumpA{fill:var(--mute)}.s3 .pumpA{fill:var(--mute)}
+.dot{position:absolute;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--drug);transition:left .7s}
+.track{position:relative;height:4px;background:var(--ink);margin:30px 10px 14px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drop{opacity:1}}
+</style></head><body><main>
+<h1>Omeprazole turns down the acid tap</h1>
+<p class="sub">A 2-minute tour for anyone, no science needed. Tap through the tabs.</p>
+<nav role="tablist" id="tabs"></nav>
+
+<div class="p" data-t="The problem"><div class="g"><div>
+<h2>When acid goes where it shouldn't</h2>
+<p>Your stomach makes strong acid to digest food. Sometimes it leaks up into the food pipe (<b>reflux or GERD</b>), or wears at the stomach lining (<b>ulcers</b>). Doctors also use omeprazole with antibiotics against the <b>H. pylori</b> germ, and for rare conditions where the stomach makes far too much acid.</p>
+<p class="big">Omeprazole doesn't fight the acid. It makes less of it.</p></div>
+<svg viewBox="0 0 300 260" role="img" aria-label="Stomach with acid"><path d="M120 20V90C60 100 30 150 60 210 90 250 190 250 230 200 260 160 230 110 190 100V70H220" class="b"/><circle cx="110" cy="190" r="9" fill="var(--acid)"/><circle cx="150" cy="210" r="9" fill="var(--acid)"/><circle cx="185" cy="175" r="9" fill="var(--acid)"/><circle cx="130" cy="150" r="9" fill="var(--acid)"/><text x="104" y="125">acid</text></svg></div></div>
+
+<div class="p" data-t="The molecule"><div class="g"><div>
+<h2>A small molecule in disguise</h2>
+<p>Omeprazole is a <b>proton pump inhibitor</b>: a small drug molecule (C₁₇H₁₉N₃O₃S) made of two rings joined by a sulfur bridge. Tap a part:</p>
+<div id="parts"><button data-h="h1">Ring one</button> <button data-h="h2">Sulfur bridge</button> <button data-h="h3">Ring two</button></div>
+<p class="cap" id="pc">It arrives <i>inactive</i>. Acid is what switches it on.</p></div>
+<svg viewBox="0 0 400 200" role="img" aria-label="Omeprazole structure">
+<path id="h1" class="hl" d="M120 117.5L90 135 60 117.5 60 82.5 90 65 120 82.5ZM120 82.5L153 72 173 100 153 128 120 117.5"/>
+<path id="h2" class="hl" d="M173 100H194M222 100L243 120 278 100"/>
+<path id="h3" class="hl" d="M278 100L308 82.5 339 100 339 135 308 152.5 278 135Z"/>
+<path class="b" d="M120 117.5L90 135 60 117.5 60 82.5 90 65 120 82.5ZM120 82.5L153 72 173 100 153 128 120 117.5M65 87V113M91 72L114 86M91 128L114 114M156 80L168 97M60 82.5L40 70M173 100H194M222 100L243 120 278 100 308 82.5M339 100L339 135 308 152.5 278 135 278 100M205 87V74M211 87V74M282 105L304 92M283 132L304 145M333 103V132M339 100L322 90M278 135L255 148M308 152.5V172M339 135L360 148"/>
+<text x="8" y="68">H₃CO</text><text x="150" y="65">NH</text><text x="150" y="145">N</text><text x="203" y="105">S</text><text x="204" y="68">O</text><text x="304" y="84">N</text><text x="232" y="160">CH₃</text><text x="296" y="188">OCH₃</text><text x="362" y="158">CH₃</text></svg></div></div>
+
+<div class="p" data-t="The journey"><h2>Follow the capsule</h2>
+<p>Tap a stop.</p>
+<div id="stops" style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"></div>
+<div class="track"><div class="dot" id="dot"></div></div>
+<p class="cap" id="jc"></p>
+<div class="card"><b>How it's taken:</b> usually a capsule or tablet, before a meal, as the doctor advises. Hospitals also have an injectable form.</div></div>
+
+<div class="p" data-t="The lock"><div class="g"><div>
+<h2>How it switches off the pump</h2>
+<p>Cells in the stomach wall have tiny <b>proton pumps</b> that push acid out. Step through:</p>
+<p class="cap" id="mc"></p>
+<button id="back">Back</button> <button id="next" class="on">Next</button></div>
+<svg id="scene" class="s0" viewBox="0 0 400 270" role="img" aria-label="Omeprazole locking a proton pump">
+<text x="10" y="22">Stomach (acid side)</text><text x="10" y="262">Inside the cell</text>
+<rect y="125" width="400" height="30" fill="var(--mute)" opacity=".35"/>
+<g class="A"><circle class="drop" cx="188" cy="105" r="7"/><circle class="drop" cx="202" cy="105" r="7"/><circle class="drop" cx="214" cy="105" r="7"/></g>
+<g class="newp"><rect x="290" y="105" width="44" height="70" rx="16" fill="var(--ink)"/></g>
+<g class="B"><circle class="drop" cx="304" cy="105" r="7"/><circle class="drop" cx="318" cy="105" r="7"/></g>
+<rect class="pumpA" x="170" y="105" width="60" height="70" rx="18" fill="var(--ink)"/>
+<g class="drug"><circle cx="200" cy="96" r="13" fill="var(--drug)"/><text x="218" y="92" style="fill:var(--drug);font-weight:700">omeprazole</text></g></svg></div></div>
+
+<div class="p" data-t="Good to know"><h2>Why not just take an antacid?</h2>
+<div><button class="on" data-c="a">Antacid</button> <button data-c="o">Omeprazole</button></div>
+<svg viewBox="0 0 400 130" role="img" aria-label="Idea sketch of acid over time"><path class="b" stroke-dasharray="4 6" d="M20 100H380" opacity=".4"/><path id="line" class="b" stroke="var(--acid)" stroke-width="4" d="M20 50L80 20 110 90 140 90 170 25 230 35 260 90 290 20 380 50"/><text x="20" y="122">morning</text><text x="330" y="122">night</text></svg>
+<p class="cap" id="ac"></p><small>Idea sketch, not real data.</small>
+<div class="card"><b>Born in Sweden.</b> Astra scientists made it in 1979. It reached the market in 1988 as Losec.</div>
+<div class="card"><b>Close to home.</b> Dr. Reddy’s sells it in India as Omez.</div>
+<small>Simplified for learning, not medical advice. Check: US FDA label for Prilosec (omeprazole).</small></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),P=[...document.querySelectorAll('.p')],T=$('#tabs');
+P.forEach((p,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=p.dataset.t;b.onclick=()=>show(i);T.append(b)});
+function show(i){P.forEach((p,j)=>p.classList.toggle('show',i==j));[...T.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j))}show(0);
+// parts
+const info={h1:"Ring one: a benzimidazole ring. It anchors the molecule.",h2:"The sulfur bridge: acid rearranges this part, and that turns the drug on.",h3:"Ring two: a pyridine ring. It helps the molecule collect in acidic places."};
+document.querySelectorAll('#parts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.hl').forEach(h=>h.style.opacity=0);$('#'+b.dataset.h).style.opacity=1;$('#pc').textContent=info[b.dataset.h]});
+// journey
+const J=[["Swallow","A coating protects the medicine on its way down."],["Stomach","The coating keeps stomach acid from destroying it too early."],["Small intestine","The coating dissolves and the medicine is absorbed."],["Blood","The blood carries it to the stomach wall."],["Stomach-wall cell","It reaches the acid-making cells and gets to work."]];
+J.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{$('#dot').style.left=(i/(J.length-1)*100)+'%';$('#jc').textContent=s[1];[...$('#stops').children].forEach((c,j)=>c.classList.toggle('on',i==j))};$('#stops').append(b)});$('#stops').children[0].click();
+// lock
+const M=["Acid pours out through the pump, one droplet at a time.","Omeprazole travels through the blood to the cell. It is still inactive.","It builds up next to the pump, where acid switches it on. The active form bonds to the pump and blocks it. No acid from this pump.","The block lasts a long time. Acid returns slowly, as the cell makes new pumps."];
+let m=0;function set(){$('#scene').setAttribute('class','s'+m);$('#mc').textContent=M[m]}
+$('#next').onclick=()=>{m=Math.min(3,m+1);set()};$('#back').onclick=()=>{m=Math.max(0,m-1);set()};set();
+// compare
+const C={a:["M20 50L80 20 110 90 140 90 170 25 230 35 260 90 290 20 380 50","An antacid neutralises acid that is already there. Relief is quick, but it fades within hours."],o:["M20 60L380 62","Omeprazole cuts new acid production, so levels stay steadier. It needs a few days of daily doses to reach full effect."]};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x==b));$('#line').setAttribute('d',C[b.dataset.c][0]);$('#ac').textContent=C[b.dataset.c][1]});$('#ac').textContent=C.a[1];
+</script></body></html>
