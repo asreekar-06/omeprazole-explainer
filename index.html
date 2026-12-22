@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omeprazole: turning down the acid tap</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--ink:#1c2150;--card:#fff;--purple:#6b3fa0;--acid:#e8a317}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14172f;--ink:#eef0ff;--card:#20244a;--purple:#b894ec;--acid:#f2bc4b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+section{max-width:720px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.05;margin:0 0 16px;font-family:Georgia,serif}
+h2{font:2rem/1.2 Georgia,serif;color:var(--purple)}
+svg{width:100%;height:auto;background:var(--card);border-radius:16px}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+.b{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+button{font:inherit;padding:8px 18px;margin:4px;border:2px solid var(--purple);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--purple);color:var(--bg)}
+li{margin-bottom:12px}small{font-size:14px}
+.drop{transition:transform .6s,opacity .6s}
+@media(prefers-reduced-motion:reduce){.drop{transition:none}}
+</style></head><body>
+<section><h1>Omeprazole turns down the acid tap</h1>
+<p>Your stomach needs acid to digest food. When that acid damages the food pipe or stomach lining, it burns. Omeprazole reduces how much acid your stomach makes.</p></section>
+
+<section><h2>What it treats</h2>
+<ul><li><b>Acid reflux (GERD):</b> acid flows back up into the food pipe.</li>
+<li><b>Ulcers:</b> sores in the lining of the stomach or small intestine.</li>
+<li><b>H. pylori infection:</b> a germ that causes ulcers. Here omeprazole is used along with antibiotics.</li>
+<li><b>Zollinger-Ellison syndrome:</b> a rare condition where the stomach makes far too much acid.</li></ul></section>
+
+<section><h2>What it is</h2>
+<p>A small-molecule drug called a <b>proton pump inhibitor</b>. Its formula is C₁₇H₁₉N₃O₃S: two ring systems joined by a sulfur bridge.</p>
+<svg viewBox="0 0 400 200" role="img" aria-label="Structure of omeprazole">
+<path class="b" d="M120 117.5L90 135 60 117.5 60 82.5 90 65 120 82.5ZM120 82.5L153 72 173 100 153 128 120 117.5M65 87V113M91 72L114 86M91 128L114 114M156 80L168 97M60 82.5L40 70M173 100H194M222 100L243 120 278 100 308 82.5M339 100L339 135 308 152.5 278 135 278 100M205 87V74M211 87V74M282 105L304 92M283 132L304 145M333 103V132M339 100L322 90M278 135L255 148M308 152.5V172M339 135L360 148"/>
+<text x="8" y="68">H₃CO</text><text x="150" y="65">NH</text><text x="150" y="145">N</text><text x="203" y="105">S</text><text x="204" y="68">O</text><text x="304" y="84">N</text><text x="232" y="160">CH₃</text><text x="296" y="188">OCH₃</text><text x="362" y="158">CH₃</text>
+</svg></section>
+
+<section><h2>How it works</h2>
+<p>Special cells in the stomach wall, called parietal cells, have tiny pumps that push acid out. Tap through the steps.</p>
+<div id="steps"><button aria-pressed="true">1. Arrive</button><button>2. Activate</button><button>3. Lock</button><button>4. Recover</button></div>
+<svg viewBox="0 0 400 240" role="img" aria-label="Omeprazole blocking a proton pump">
+<rect y="120" width="400" height="34" fill="var(--purple)" opacity=".25"/>
+<rect x="165" y="95" width="70" height="85" rx="22" fill="var(--purple)"/>
+<text x="12" y="30">Stomach side (acidic)</text><text x="12" y="220">Inside the parietal cell (from blood)</text><text x="245" y="173">Proton pump</text>
+<g id="acid" class="drop" fill="var(--acid)"><circle cx="190" cy="70" r="8"/><circle cx="215" cy="50" r="8"/><circle cx="175" cy="38" r="8"/></g>
+<g id="drug" class="drop"><circle r="14" fill="#2bb3a3"/><text x="18" y="5">Omeprazole</text></g>
+</svg>
+<p id="cap" aria-live="polite"></p></section>
+
+<section><h2>How you take it</h2>
+<p>Usually as a capsule or tablet, before a meal, exactly as your doctor advises. A special coating protects it, because stomach acid would destroy it too early. It is absorbed further down, in the small intestine, and reaches the parietal cells through the blood. An injectable form is used in hospitals.</p></section>
+
+<section><h2>Good to know</h2>
+<ul><li><b>Short stay, long effect.</b> It mostly leaves the blood within a few hours, but the pumps it locked stay locked much longer.</li>
+<li><b>Not instant relief.</b> An antacid neutralises acid that is already there. Omeprazole cuts new production, and its full effect takes about four days of daily doses.</li>
+<li><b>Swedish origin.</b> Scientists at Astra made it in 1979, and it reached the market in 1988 as Losec.</li>
+<li><b>Closer to home.</b> Dr. Reddy’s sells omeprazole as Omez.</li></ul>
+<p><small>For learning only, not medical advice. Animation is simplified and not to scale. Source to check against: US FDA prescribing information for Prilosec (omeprazole).</small></p></section>
+<script>
+const S=[[60,205,1,"Omeprazole arrives through the blood in an inactive form. The pump is still pushing out acid."],
+[190,72,1,"It collects in the acidic space beside the pump, where acid converts it into its active form."],
+[200,105,0,"The active form bonds tightly to the pump and blocks it. That pump stops releasing acid."],
+[200,105,0,"The block is long-lasting. Acid output returns as the cell brings in new pumps and some blocked ones are freed."]];
+const bs=[...document.querySelectorAll('#steps button')],$=i=>document.getElementById(i);
+function go(n){const[x,y,a,t]=S[n];$('drug').style.transform=`translate(${x}px,${y}px)`;$('acid').style.opacity=a;$('cap').textContent=t;bs.forEach((b,i)=>b.setAttribute('aria-pressed',i==n))}
+bs.forEach((b,i)=>b.onclick=()=>go(i));go(0);
+</script></body></html>
